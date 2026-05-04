@@ -1,0 +1,13 @@
+# Auto-generated H3K27ac config (Phase B / Q5).
+# Reuses the DNase embedding; relabels with H3K27ac peaks.
+
+extends: _base.yaml
+output_dir: /mnt/local_data/data/ag_emb_cardiac/chr11_h3k27ac
+embedding_input_dir: /mnt/local_data/data/ag_emb_cardiac/chr11
+locus:
+  chrom: chr11
+  start: 1
+  end: null
+encode_assay: Histone ChIP-seq
+encode_target_label: H3K27ac
+task: cardiac_vs_noncardiac

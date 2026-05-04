@@ -1,0 +1,14 @@
+# chr1 — largest autosome; third triangulation chromosome.
+extends: _base.yaml
+
+output_dir: /mnt/local_data/data/ag_emb_cardiac/chr1
+
+locus:
+  chrom: chr1
+  start: 1
+  end: null
+
+# chr1's checkpoint is ~24 GB; flushing every 5 windows would cost ~1.5h
+# of I/O over the run. With interval 50, we lose at most ~15 min on a
+# crash, which is acceptable.
+checkpoint_interval: 50

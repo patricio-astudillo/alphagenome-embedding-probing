@@ -1,0 +1,56 @@
+# Held-out biosample manifest for Phase E.
+#
+# These are biosamples whose ontology CURIEs are absent from AlphaGenome's
+# 305-track DNase output catalog, identified by phase_e_00. They are used to
+# test whether AG embeddings encode tissue-specific regulatory state for
+# biosamples the model was not trained to predict directly.
+#
+# Selected to span three biosample types:
+#   - in vitro differentiated cells (cardiac_myoblast)
+#   - primary tissue (substantia_nigra)
+#   - cell line (NCI-H510A)
+#
+# Add or remove entries here, then re-run phase_e_01/02/03.
+# `name` must be lower_snake_case (no spaces) — used in filenames and column names.
+#
+# Optional fields:
+#   file_accession: pin a specific file directly (ENCFFxxxxxx). Bypasses
+#     the auto-resolution from the experiment's file list. Use this if the
+#     auto-picked file isn't the right one, or if a specific replicate
+#     should be used.
+
+holdout_biosamples:
+  - name: cardiac_myoblast
+    accession: ENCSR000EMV
+    curie: CL:0010021
+    biosample_term_name: cardiac myoblast
+    biosample_type: in vitro differentiated cells
+    rationale: |
+      iPSC-differentiated cardiac progenitor cells. CL:0010021 is the
+      only cardiac DNase ENCODE experiment whose ontology CURIE is
+      absent from AG's 305-track DNase catalog.
+
+  - name: substantia_nigra
+    accession: ENCSR222XKC
+    curie: UBERON:0002038
+    biosample_term_name: substantia nigra
+    biosample_type: tissue
+    rationale: |
+      Primary brain tissue (dopaminergic midbrain nucleus). UBERON:0002038
+      is absent from AG's 305-track DNase catalog. 3 biological replicates,
+      released 2025-09 as part of ENCODE 4 reprocessing. Files are bed3+
+      format (no narrowPeak tag), needs the encode_api.py patch.
+    # If auto-picking the wrong file, uncomment to pin:
+    # file_accession: ENCFFxxxxxx
+
+  - name: nci_h510a
+    accession: ENCSR295UEC
+    curie: EFO:0006693
+    biosample_term_name: NCI-H510A
+    biosample_type: cell line
+    rationale: |
+      Small-cell lung carcinoma cell line. EFO:0006693 is absent from AG's
+      305-track DNase catalog. 4 biological replicates, released 2025-09.
+      Adds a third biosample type (cell line) distinct from the cardiac
+      myoblast (iPSC-diff) and substantia nigra (primary tissue) entries.
+    # file_accession: ENCFFxxxxxx

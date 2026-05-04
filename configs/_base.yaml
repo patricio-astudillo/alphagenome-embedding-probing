@@ -1,0 +1,63 @@
+# Base config — shared across all chromosomes.
+# Per-chromosome configs only override `locus.chrom`, `output_dir`, and
+# (optionally) `checkpoint_interval`.
+#
+# Loading: scripts merge this into the chromosome-specific config with the
+# chrom-specific entries taking precedence (see lib/config.py).
+
+input_length: 131072
+tiling_stride: 65536               # 50% overlap
+
+alphagenome:
+  weights: /mnt/local_data/data/genome_embedding/weights/model_all_folds.safetensors
+  device: cpu
+  organism_index: 0   # human
+
+genome_fa: /mnt/local_data/data/genome_embedding/hg38.fa
+
+encode:
+  cardiac_biosamples:
+    - name: heart_left_ventricle
+      role: train
+      biosample_term_name: "heart left ventricle"
+    - name: heart_right_ventricle
+      role: train
+      biosample_term_name: "heart right ventricle"
+    - name: heart_right_atrium
+      role: heldout
+      biosample_term_name: "right atrium auricular region"
+    - name: heart_left_atrium
+      role: heldout
+      biosample_term_name: "left atrium auricular region"
+
+  noncardiac_biosamples:
+    - name: liver
+      biosample_term_name: "liver"
+    - name: brain
+      biosample_term_name: "brain"
+    - name: kidney
+      biosample_term_name: "kidney"
+    - name: skeletal_muscle
+      biosample_term_name: "muscle of trunk"
+    - name: lung
+      biosample_term_name: "lung"
+
+encode_assay: DNase-seq
+encode_assembly: GRCh38
+
+bin_selection: closest_to_center
+bin_resolution_bp: 128
+
+classifier:
+  n_blocks: 10
+  cv_test_blocks: 2
+  cv_n_folds: 5
+  random_state: 42
+  C: 1.0
+  class_weight: balanced
+
+shuffled_control: true
+
+# Default classification task. Can be overridden per-run via the
+# --task command-line flag.
+task: cardiac_vs_noncardiac

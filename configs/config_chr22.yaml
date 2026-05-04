@@ -1,0 +1,9 @@
+# chr22 — small/gene-dense chromosome; first one we ran.
+extends: _base.yaml
+
+output_dir: /mnt/local_data/data/ag_emb_cardiac/chr22
+
+locus:
+  chrom: chr22
+  start: 1
+  end: null
