@@ -35,7 +35,7 @@ ENCODE narrowPeak BED files are public; accessions are listed in the manuscript 
 
 ```bash
 # 1. Clone this repo
-git clone https://github.com/[user]/alphagenome-embedding-probing.git
+git clone https://github.com/patricio-astudillo/alphagenome-embedding-probing.git
 cd alphagenome-embedding-probing
 
 # 2. Set up the conda environment
