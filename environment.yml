@@ -1,0 +1,43 @@
+# Conda environment for alphagenome-embedding-probing.
+#
+#   conda env create -f environment.yml
+#   conda activate ag-emb-probing
+#
+# Versions are pinned to those used for the manuscript (Python 3.12). The
+# scientific stack is installed via conda; AlphaGenome (hosted API SDK), the
+# community PyTorch port (used for local embedding/DNase extraction and for the
+# fold-specific weights), and PyTorch are installed via pip.
+#
+# GPU is optional: only the embedding / DNase-head extraction steps
+# (02_extract_embeddings.py, phase_d_01_extract_predict.py,
+# revision/task4b_extract_fold_embeddings.py) benefit from it. All probing,
+# baseline, and analysis scripts run on CPU. Install a CUDA build of torch to
+# match your driver if you intend to re-extract embeddings; otherwise the CPU
+# wheel is sufficient and the deposited embeddings/predictions can be reused.
+name: ag-emb-probing
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - numpy=2.4.*
+  - pandas=2.2.*
+  - scipy=1.17.*
+  - scikit-learn=1.8.*
+  - pyarrow=24.0.*
+  - matplotlib=3.9.*
+  - pyfaidx=0.9.*
+  - requests=2.34.*
+  - pyyaml=6.0.*
+  - joblib=1.5.*
+  - rich
+  - pip
+  - pip:
+      - immutabledict==4.3.1
+      # AlphaGenome hosted-API SDK (track metadata, API-equivalence checks)
+      - alphagenome==0.6.1
+      # community PyTorch port: local embedding + DNase-head extraction, and the
+      # ungated fold-specific weights (model_fold_{0,1,2,3}.safetensors)
+      - alphagenome-pytorch==0.3.1
+      # install a CUDA build matching your driver if re-extracting embeddings,
+      # e.g. torch==2.11.0 ; the CPU wheel suffices to reuse deposited data
+      - torch>=2.1

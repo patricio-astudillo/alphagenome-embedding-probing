@@ -14,7 +14,10 @@ dist/
 downloads/
 eggs/
 .eggs/
-lib/
+# NOTE: the stock Python .gitignore ignores lib/ as a build-dir name, but this
+# project ships a SOURCE package at lib/ (bed_utils, classify, config, data_io,
+# encode_api, tasks). Do NOT ignore it — its absence caused a reviewer's
+# "ModuleNotFoundError: No module named 'lib.bed_utils'". (was: lib/)
 lib64/
 parts/
 sdist/
